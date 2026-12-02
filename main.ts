@@ -19,6 +19,11 @@ import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-game.ts';
 import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTES, INDEX_HTML_MAX_BYTES, type DossierCaps } from './vendor/makefun-game.ts';
 
+// Files this program writes under /output must be mode 0644 and folders 0755,
+// whatever umask the container runs with: fix it here, before any mkdir or
+// write. (Only mkdir/write/copy into the output dir — never chmod it.)
+process.umask(0o022);
+
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
